@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-auth="required" data-root="../../">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Financial Assistant - FinSlayy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <script src="../../js/config.js"></script>
+    <script src="../../js/utils.js"></script>
+    <script src="../../js/ui.js"></script>
+    <script src="../../js/finance.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/data-service.js"></script>
+    <script src="../../index.js" defer></script>
+    <script src="../js/chat.js" defer></script>
+</head>
+<body data-page="chat">
+    <div class="layout">
+        <aside id="shared-sidebar" class="sidebar"></aside>
+        <div class="main">
+            <div id="shared-topbar"></div>
+
+            <main>
+                <div class="chat-layout">
+                    <!-- Conversation history -->
+                    <aside class="card chat-history" id="chat-history" aria-label="Conversation history">
+                        <button type="button" class="btn btn-block-sm" id="new-chat">+ New chat</button>
+                        <ul class="history-list" id="history-list"></ul>
+                        <p class="muted history-empty" id="history-empty">Your past conversations will appear here.</p>
+                    </aside>
+
+                    <section class="card chat-panel" aria-labelledby="chat-title">
+                        <div class="chat-header">
+                            <div>
+                                <h1 id="chat-title">AI Financial Assistant</h1>
+                                <p class="muted" id="chat-status">Your personal financial assistant</p>
+                            </div>
+                            <div class="chat-tools">
+                                <button type="button" class="btn btn-outline btn-sm" id="history-toggle" aria-expanded="false" aria-controls="chat-history">History</button>
+                                <button type="button" class="btn btn-danger btn-sm" id="clear-chat">Clear conversation</button>
+                            </div>
+                        </div>
+
+                        <div class="chat-window" id="chat-window" role="log" aria-live="polite" aria-label="Conversation">
+                            <div class="chat-welcome" id="chat-welcome">
+                                <h2>How can I help with your money today?</h2>
+                                <p class="muted">Ask about your spending, budget or goals. Tap a suggestion to start.</p>
+                                <div class="chip-row" id="suggestions"></div>
+                            </div>
+                            <div id="messages" class="messages"></div>
+                            <div class="message-bot typing" id="typing" hidden aria-label="FinSlayy AI is typing">
+                                <span class="dot-anim"></span><span class="dot-anim"></span><span class="dot-anim"></span>
+                            </div>
+                        </div>
+
+                        <div class="chat-error" id="chat-error" role="alert" hidden>
+                            <span id="chat-error-text"></span>
+                            <button type="button" class="btn btn-sm" id="chat-retry">Retry</button>
+                        </div>
+
+                        <form class="chat-form" id="chat-form" novalidate>
+                            <label for="chat-input" class="visually-hidden">Message</label>
+                            <textarea id="chat-input" rows="1" maxlength="2000" placeholder="Type your question… (Enter to send, Shift+Enter for a new line)"></textarea>
+                            <button type="submit" class="btn" id="chat-send">Send</button>
+                        </form>
+                    </section>
+                </div>
+            </main>
+
+            <div id="shared-footer"></div>
+        </div>
+    </div>
+</body>
+</html>

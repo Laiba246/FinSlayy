@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-auth="required" data-root="">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard - FinSlayy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/finance.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/data-service.js"></script>
+    <script src="assets/vendor/chart.umd.js" defer></script>
+    <script src="js/charts.js" defer></script>
+    <script src="index.js" defer></script>
+    <script src="pages/js/dashboard.js" defer></script>
+</head>
+<body data-page="dashboard">
+    <div class="layout">
+        <!-- The shared JavaScript (index.js) creates the sidebar, topbar and footer. -->
+        <aside id="shared-sidebar" class="sidebar"></aside>
+
+        <div class="main">
+            <div id="shared-topbar"></div>
+
+            <main>
+                <div class="page-heading">
+                    <h1>Dashboard</h1>
+                    <p id="dashboard-subtitle">Here's your financial overview of the month.</p>
+                </div>
+
+                <!-- Summary cards are rendered by dashboard.js from the data service. -->
+                <section class="row" id="stat-list" aria-label="Financial summary"></section>
+
+                <div class="row">
+                    <section class="card col-wide">
+                        <h2>Income vs Expenses</h2>
+                        <div class="chart-wrap" id="chart-income-expenses">
+                            <canvas role="img" aria-label="Bar chart comparing monthly income and expenses"></canvas>
+                            <p class="empty-state" hidden></p>
+                        </div>
+                    </section>
+
+                    <section class="card col-narrow" id="upcoming-bills">
+                        <div class="section-title">
+                            <h2>Upcoming Bills</h2>
+                            <a href="pages/html/expenses.html#bills" class="link-button">Manage bills</a>
+                        </div>
+                        <ul class="bill-list" id="bill-list"></ul>
+                        <p class="empty-state empty-block" id="bill-empty" hidden></p>
+                    </section>
+                </div>
+
+                <div class="row">
+                    <section class="card col-half">
+                        <h2>Monthly Expenses</h2>
+                        <div class="chart-wrap" id="chart-monthly-expenses">
+                            <canvas role="img" aria-label="Line chart of expenses for the last six months"></canvas>
+                            <p class="empty-state" hidden></p>
+                        </div>
+                    </section>
+
+                    <section class="card col-half">
+                        <h2>Expenses by Category <span class="muted" id="category-month"></span></h2>
+                        <div class="chart-wrap" id="chart-category">
+                            <canvas role="img" aria-label="Doughnut chart of this month's expenses by category"></canvas>
+                            <p class="empty-state" hidden></p>
+                        </div>
+                    </section>
+                </div>
+
+                <section class="card ai-tip spaced" id="ai-recommendation">
+                    <h2>AI Recommendation</h2>
+                    <div id="ai-recommendation-body"></div>
+                </section>
+            </main>
+
+            <div id="shared-footer"></div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" data-auth="required" data-root="../../">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Expenses &amp; Budget - FinSlayy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <script src="../../js/config.js"></script>
+    <script src="../../js/utils.js"></script>
+    <script src="../../js/ui.js"></script>
+    <script src="../../js/finance.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/data-service.js"></script>
+    <script src="../../assets/vendor/chart.umd.js" defer></script>
+    <script src="../../js/charts.js" defer></script>
+    <script src="../../index.js" defer></script>
+    <script src="../js/expenses.js" defer></script>
+</head>
+<body data-page="expenses">
+    <div class="layout">
+        <aside id="shared-sidebar" class="sidebar"></aside>
+        <div class="main">
+            <div id="shared-topbar"></div>
+
+            <main>
+                <div class="page-heading">
+                    <h1>Expenses &amp; Budget</h1>
+                    <p>Track where your money goes and stay within your budget.</p>
+                </div>
+
+                <nav class="jump-links" aria-label="On this page">
+                    <a href="#add-expense">Add expense</a>
+                    <a href="#transactions">Transactions</a>
+                    <a href="#budget">Budget calculator</a>
+                    <a href="#charts">Graphs</a>
+                    <a href="#bills">Upcoming bills</a>
+                </nav>
+
+                <!-- A. ADD EXPENSE -->
+                <section id="add-expense" class="card spaced">
+                    <form id="add-expense-form" method="post" data-endpoint="/api/expenses" novalidate>
+                        <fieldset>
+                            <legend id="expense-form-title">Add expense</legend>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="expense-title">Expense title</label>
+                                    <input type="text" id="expense-title" name="title" maxlength="100" placeholder="e.g. Grocery store" autocomplete="off">
+                                    <small class="field-error" id="expense-title-error"></small>
+                                </div>
+                                <div class="form-field">
+                                    <label for="expense-amount">Amount (Rs.)</label>
+                                    <input type="number" id="expense-amount" name="amount" min="0.01" step="any" inputmode="decimal" placeholder="e.g. 2500">
+                                    <small class="field-error" id="expense-amount-error"></small>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="expense-category">Category</label>
+                                    <select id="expense-category" name="category"></select>
+                                    <small class="field-error" id="expense-category-error"></small>
+                                </div>
+                                <div class="form-field">
+                                    <label for="expense-date">Date</label>
+                                    <input type="date" id="expense-date" name="date">
+                                    <small class="field-error" id="expense-date-error"></small>
+                                </div>
+                            </div>
+                            <div class="form-field spaced">
+                                <label for="expense-description">Description <span class="muted">(optional)</span></label>
+                                <textarea id="expense-description" name="description" maxlength="300" placeholder="Add a note about this expense"></textarea>
+                                <small class="field-error" id="expense-description-error"></small>
+                            </div>
+                            <div class="button-row">
+                                <button type="submit" class="btn" id="expense-submit">Add Expense</button>
+                                <button type="button" class="btn btn-outline" id="expense-cancel">Cancel / Reset</button>
+                            </div>
+                            <p class="form-status" id="expense-message" role="status"></p>
+                        </fieldset>
+                    </form>
+                </section>
+
+                <!-- B. RECENT TRANSACTIONS -->
+                <section id="transactions" class="card spaced">
+                    <h2>Recent Transactions</h2>
+                    <p class="muted">Search, filter and sort your expense records. Select rows to total them.</p>
+
+                    <div class="transaction-controls">
+                        <div class="form-field">
+                            <label for="transaction-search">Search</label>
+                            <input type="search" id="transaction-search" placeholder="Search title or description…">
+                        </div>
+                        <div class="form-field">
+                            <label for="category-filter">Category</label>
+                            <select id="category-filter"></select>
+                        </div>
+                        <div class="form-field">
+                            <label for="month-filter">Month</label>
+                            <select id="month-filter"></select>
+                        </div>
+                        <div class="form-field">
+                            <label for="sort-transactions">Sort by</label>
+                            <select id="sort-transactions">
+                                <option value="date-new">Date: Newest first</option>
+                                <option value="date-old">Date: Oldest first</option>
+                                <option value="amount-high">Amount: High to Low</option>
+                                <option value="amount-low">Amount: Low to High</option>
+                                <option value="name-az">Title: A to Z</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="summary-strip">
+                        <p>Selected transactions: <strong id="selected-count">0</strong></p>
+                        <p>Selected total: <strong id="selected-total">Rs. 0</strong></p>
+                    </div>
+
+                    <div class="table-scroll">
+                        <table>
+                            <caption id="transaction-caption">Your expense records</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Title</th>
+                                    <th scope="col">Category</th>
+                                    <th scope="col">Date</th>
+                                    <th scope="col" class="amount">Amount</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transaction-list"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- C. BUDGET CALCULATOR (moved here from the old standalone bonus page) -->
+                <section id="budget" class="card spaced">
+                    <div class="section-title">
+                        <h2>Budget Calculator</h2>
+                        <span class="muted" id="budget-month"></span>
+                    </div>
+
+                    <div class="row">
+                        <form id="budget-form" class="col-narrow" data-endpoint="/api/settings" novalidate>
+                            <div class="form-field">
+                                <label for="monthly-budget">Monthly budget (Rs.)</label>
+                                <input type="number" id="monthly-budget" name="monthlyBudget" min="0" step="any" inputmode="decimal" placeholder="e.g. 80000">
+                                <small class="field-error" id="monthly-budget-error"></small>
+                            </div>
+                            <button type="submit" class="btn">Save budget</button>
+                            <p class="form-status" id="budget-message" role="status"></p>
+                        </form>
+
+                        <div class="col-wide" id="budget-results" aria-live="polite">
+                            <div class="mini-stats">
+                                <div class="mini-stat"><span class="stat-label">Monthly Budget</span><strong id="res-budget">—</strong></div>
+                                <div class="mini-stat"><span class="stat-label">Total Spent</span><strong id="res-spent">Rs. 0</strong></div>
+                                <div class="mini-stat"><span class="stat-label">Remaining Budget</span><strong id="res-remaining">—</strong></div>
+                                <div class="mini-stat"><span class="stat-label">Budget Usage</span><strong id="res-usage">—</strong></div>
+                            </div>
+                            <div class="bar" role="progressbar" aria-label="Budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="budget-bar"><div class="bar-fill" id="budget-bar-fill" style="width:0%"></div></div>
+                            <p class="muted" id="budget-note">Set a monthly budget to track how much you have left.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="subhead">50 / 30 / 20 planner</h3>
+                    <form id="planner-form" class="planner" novalidate>
+                        <div class="form-field">
+                            <label for="planner-income">Monthly income (Rs.)</label>
+                            <input type="number" id="planner-income" name="income" min="1" step="any" inputmode="decimal" placeholder="Enter your monthly income">
+                            <small class="field-error" id="planner-income-error"></small>
+                        </div>
+                        <button type="submit" class="btn btn-outline">Calculate</button>
+                    </form>
+                    <p class="form-status" id="planner-message" role="status"></p>
+                    <div id="planner-results" class="mini-stats" hidden>
+                        <div class="mini-stat"><span class="stat-label">Needs (50%)</span><strong id="plan-needs"></strong></div>
+                        <div class="mini-stat"><span class="stat-label">Wants (30%)</span><strong id="plan-wants"></strong></div>
+                        <div class="mini-stat"><span class="stat-label">Savings (20%)</span><strong id="plan-savings"></strong></div>
+                    </div>
+                    <button type="button" class="btn btn-mint btn-sm" id="apply-plan" hidden>Use needs + wants (80%) as my monthly budget</button>
+
+                    <h3 class="subhead">Category-wise budgets</h3>
+                    <form id="category-budget-form" data-endpoint="/api/settings" novalidate>
+                        <div class="table-scroll">
+                            <table>
+                                <caption>Set a monthly limit for each category. Leave blank for no limit.</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Category</th>
+                                        <th scope="col">Budget (Rs.)</th>
+                                        <th scope="col" class="amount">Spent</th>
+                                        <th scope="col" class="amount">Remaining</th>
+                                        <th scope="col">Usage</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="category-rows"></tbody>
+                            </table>
+                        </div>
+                        <p class="form-status" id="category-total-note" role="status"></p>
+                        <button type="submit" class="btn">Save category budgets</button>
+                        <p class="form-status" id="category-message" role="status"></p>
+                    </form>
+                </section>
+
+                <!-- D. EXPENSE GRAPHS -->
+                <section id="charts" aria-label="Expense graphs">
+                    <div class="row">
+                        <article class="card col-half">
+                            <h2>Monthly Expenses</h2>
+                            <div class="chart-wrap" id="chart-monthly">
+                                <canvas role="img" aria-label="Bar chart of expenses for the last six months"></canvas>
+                                <p class="empty-state" hidden></p>
+                            </div>
+                        </article>
+                        <article class="card col-half">
+                            <h2>Expenses by Category <span class="muted" id="chart-category-month"></span></h2>
+                            <div class="chart-wrap" id="chart-category-exp">
+                                <canvas role="img" aria-label="Doughnut chart of this month's expenses by category"></canvas>
+                                <p class="empty-state" hidden></p>
+                            </div>
+                        </article>
+                    </div>
+                    <article class="card spaced">
+                        <h2>Budget vs Actual Spending <span class="muted" id="chart-budget-month"></span></h2>
+                        <div class="chart-wrap" id="chart-budget-actual">
+                            <canvas role="img" aria-label="Bar chart comparing category budgets with actual spending"></canvas>
+                            <p class="empty-state" hidden></p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- E. UPCOMING BILLS MANAGEMENT (bills are separate records from expenses) -->
+                <section id="bills" class="card spaced">
+                    <h2>Upcoming Bills</h2>
+                    <p class="muted">Bills are tracked separately from expenses. Marking a bill as paid does not create an expense.</p>
+
+                    <form id="add-bill-form" method="post" data-endpoint="/api/bills" novalidate>
+                        <fieldset>
+                            <legend>Add bill</legend>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="bill-name">Bill name</label>
+                                    <input type="text" id="bill-name" name="name" maxlength="100" placeholder="e.g. Electricity" autocomplete="off">
+                                    <small class="field-error" id="bill-name-error"></small>
+                                </div>
+                                <div class="form-field">
+                                    <label for="bill-amount">Amount (Rs.)</label>
+                                    <input type="number" id="bill-amount" name="amount" min="0.01" step="any" inputmode="decimal">
+                                    <small class="field-error" id="bill-amount-error"></small>
+                                </div>
+                                <div class="form-field">
+                                    <label for="bill-due">Due date</label>
+                                    <input type="date" id="bill-due" name="dueDate">
+                                    <small class="field-error" id="bill-due-error"></small>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="bill-category">Category</label>
+                                    <select id="bill-category" name="category"></select>
+                                    <small class="field-error" id="bill-category-error"></small>
+                                </div>
+                                <div class="form-field">
+                                    <label for="bill-status">Payment status</label>
+                                    <select id="bill-status" name="status">
+                                        <option value="pending">Pending</option>
+                                        <option value="paid">Paid</option>
+                                    </select>
+                                </div>
+                                <div class="form-field">
+                                    <label for="bill-recurring" class="checkbox-field"><input type="checkbox" id="bill-recurring" name="recurring"> Recurring bill</label>
+                                    <select id="bill-frequency" name="frequency" aria-label="Repeat frequency" hidden></select>
+                                </div>
+                            </div>
+                            <div class="button-row">
+                                <button type="submit" class="btn">Add Bill</button>
+                                <button type="button" class="btn btn-outline" id="bill-reset">Reset</button>
+                            </div>
+                            <p class="form-status" id="bill-message" role="status"></p>
+                        </fieldset>
+                    </form>
+
+                    <div class="transaction-controls">
+                        <div class="form-field">
+                            <label for="bill-filter">Show</label>
+                            <select id="bill-filter">
+                                <option value="all">All bills</option>
+                                <option value="pending">Pending</option>
+                                <option value="overdue">Overdue</option>
+                                <option value="paid">Paid</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="summary-strip"><p id="bill-summary">No bills yet.</p></div>
+
+                    <div class="table-scroll">
+                        <table>
+                            <caption>Your bills</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Bill</th>
+                                    <th scope="col">Category</th>
+                                    <th scope="col">Due date</th>
+                                    <th scope="col" class="amount">Amount</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bill-table"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+
+            <div id="shared-footer"></div>
+        </div>
+    </div>
+</body>
+</html>

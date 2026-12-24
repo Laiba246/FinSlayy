@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-auth="guest" data-root="">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log in or sign up - FinSlayy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="pages/css/auth.css">
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/finance.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/data-service.js"></script>
+    <script src="pages/js/login.js" defer></script>
+</head>
+<body data-page="login">
+    <div class="auth-layout">
+        <aside class="auth-brand">
+            <img class="logo lazy" data-src="assets/images/logo.png" data-alt="FinSlayy logo" alt="FinSlayy logo" width="190" height="95">
+            <p class="tagline">Make your money slay!</p>
+            <ul class="auth-points">
+                <li>Log every expense and see where your money goes</li>
+                <li>Set a monthly budget and watch what is left</li>
+                <li>Save toward goals with clear progress</li>
+                <li>Ask the AI assistant about your finances</li>
+            </ul>
+        </aside>
+
+        <main class="auth-panel" id="main-content">
+            <div class="auth-card card">
+                <div class="auth-tabs" role="tablist" aria-label="Choose login or sign up">
+                    <button type="button" role="tab" id="tab-login" class="auth-tab" aria-controls="panel-login" aria-selected="true">Log in</button>
+                    <button type="button" role="tab" id="tab-signup" class="auth-tab" aria-controls="panel-signup" aria-selected="false" tabindex="-1">Sign up</button>
+                </div>
+
+                <!-- LOGIN. Each form posts to its own endpoint once the backend exists (see data-endpoint). -->
+                <section id="panel-login" role="tabpanel" aria-labelledby="tab-login">
+                    <h1>Welcome back</h1>
+                    <p class="muted">Log in to see your dashboard.</p>
+                    <form id="login-form" method="post" data-endpoint="/api/auth/login" novalidate>
+                        <p class="form-alert" role="alert" hidden></p>
+                        <div class="form-field">
+                            <label for="login-email">Email address</label>
+                            <input type="email" id="login-email" name="email" autocomplete="email" placeholder="name@example.com">
+                            <small class="field-error" id="login-email-error"></small>
+                        </div>
+                        <div class="form-field">
+                            <label for="login-password">Password</label>
+                            <div class="password-wrap">
+                                <input type="password" id="login-password" name="password" autocomplete="current-password" placeholder="Your password">
+                                <button type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false">Show</button>
+                            </div>
+                            <small class="field-error" id="login-password-error"></small>
+                        </div>
+                        <button type="submit" class="btn btn-block">Log in</button>
+                    </form>
+                    <p class="auth-switch">New to FinSlayy? <button type="button" class="link-button" data-switch="signup">Create an account</button></p>
+                </section>
+
+                <!-- SIGN UP -->
+                <section id="panel-signup" role="tabpanel" aria-labelledby="tab-signup" hidden>
+                    <h1>Create your account</h1>
+                    <p class="muted">Your monthly income lets FinSlayy work out your balance, budget and savings.</p>
+                    <form id="signup-form" method="post" data-endpoint="/api/auth/signup" novalidate>
+                        <p class="form-alert" role="alert" hidden></p>
+                        <div class="form-field">
+                            <label for="signup-name">Full name</label>
+                            <input type="text" id="signup-name" name="name" autocomplete="name" placeholder="Your full name">
+                            <small class="field-error" id="signup-name-error"></small>
+                        </div>
+                        <div class="form-field">
+                            <label for="signup-email">Email address</label>
+                            <input type="email" id="signup-email" name="email" autocomplete="email" placeholder="name@example.com">
+                            <small class="field-error" id="signup-email-error"></small>
+                        </div>
+                        <div class="form-field">
+                            <label for="signup-income">Monthly income (Rs.)</label>
+                            <input type="number" id="signup-income" name="monthlyIncome" min="1" step="any" inputmode="decimal" placeholder="e.g. 150000">
+                            <small class="help-text">You can update this any time if your income changes.</small>
+                            <small class="field-error" id="signup-income-error"></small>
+                        </div>
+                        <div class="form-field">
+                            <label for="signup-password">Password</label>
+                            <div class="password-wrap">
+                                <input type="password" id="signup-password" name="password" autocomplete="new-password" placeholder="At least 8 characters">
+                                <button type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false">Show</button>
+                            </div>
+                            <small class="field-error" id="signup-password-error"></small>
+                        </div>
+                        <div class="form-field">
+                            <label for="signup-confirm">Confirm password</label>
+                            <div class="password-wrap">
+                                <input type="password" id="signup-confirm" name="confirmPassword" autocomplete="new-password" placeholder="Repeat your password">
+                                <button type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false">Show</button>
+                            </div>
+                            <small class="field-error" id="signup-confirm-error"></small>
+                        </div>
+                        <button type="submit" class="btn btn-block">Create account</button>
+                    </form>
+                    <p class="auth-switch">Already have an account? <button type="button" class="link-button" data-switch="login">Log in</button></p>
+                </section>
+
+                <p class="auth-note" id="local-mode-note" hidden>Backend not connected yet: accounts and data are saved only in this browser.</p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

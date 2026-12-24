@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-auth="required" data-root="../../">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Financial Goals - FinSlayy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../index.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <script src="../../js/config.js"></script>
+    <script src="../../js/utils.js"></script>
+    <script src="../../js/ui.js"></script>
+    <script src="../../js/finance.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/data-service.js"></script>
+    <script src="../../index.js" defer></script>
+    <script src="../js/goals.js" defer></script>
+</head>
+<body data-page="goals">
+    <div class="layout">
+        <aside id="shared-sidebar" class="sidebar"></aside>
+        <div class="main">
+            <div id="shared-topbar"></div>
+
+            <main>
+                <div class="heading-with-button">
+                    <div>
+                        <h1>Financial Goals</h1>
+                        <p class="muted">Set a target and track your saving progress.</p>
+                    </div>
+                    <a href="#goal-form-card" class="btn" id="jump-add-goal">Add New Goal</a>
+                </div>
+
+                <!-- D. PROGRESS SUMMARY -->
+                <section class="card spaced" id="goal-summary" aria-label="Goals summary">
+                    <h2>All goals at a glance</h2>
+                    <div class="mini-stats">
+                        <div class="mini-stat"><span class="stat-label">Goals</span><strong id="sum-count">0</strong></div>
+                        <div class="mini-stat"><span class="stat-label">Total Target</span><strong id="sum-target">Rs. 0</strong></div>
+                        <div class="mini-stat"><span class="stat-label">Total Saved</span><strong id="sum-saved">Rs. 0</strong></div>
+                        <div class="mini-stat"><span class="stat-label">Still to Save</span><strong id="sum-remaining">Rs. 0</strong></div>
+                    </div>
+                    <div class="bar" role="progressbar" aria-label="Overall goal progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sum-bar"><div class="bar-fill" id="sum-bar-fill" style="width:0%"></div></div>
+                    <p class="muted" id="sum-note">Add a goal to start tracking your progress.</p>
+                </section>
+
+                <!-- B + C. GOAL OVERVIEW AND MANAGEMENT. Cards are rendered from the goals array in goals.js. -->
+                <section class="goal-grid" id="goal-list" aria-label="Your goals"></section>
+                <p class="empty-state empty-block spaced" id="goal-empty" hidden>You have no goals yet. Add your first goal below to start saving with a plan.</p>
+
+                <!-- A. ADD / EDIT GOAL -->
+                <section id="goal-form-card" class="card spaced">
+                    <form id="goal-form" method="post" data-endpoint="/api/goals" novalidate>
+                        <fieldset>
+                            <legend id="goal-form-title">Add new goal</legend>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="goal-name">Goal name</label>
+                                    <input type="text" id="goal-name" name="name" maxlength="100" placeholder="e.g. University fees" autocomplete="off">
+                                    <small class="field-error" id="goal-name-error"></small>
+                                </div>
+                                <div class="form-field">
+                                    <label for="goal-target">Target amount (Rs.)</label>
+                                    <input type="number" id="goal-target" name="targetAmount" min="1" step="any" inputmode="decimal" placeholder="e.g. 120000">
+                                    <small class="field-error" id="goal-target-error"></small>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="goal-saved">Current saved amount (Rs.)</label>
+                                    <input type="number" id="goal-saved" name="savedAmount" min="0" step="any" inputmode="decimal" placeholder="0">
+                                    <small class="field-error" id="goal-saved-error"></small>
+                                </div>
+                                <div class="form-field">
+                                    <label for="goal-date">Target date</label>
+                                    <input type="date" id="goal-date" name="targetDate">
+                                    <small class="field-error" id="goal-date-error"></small>
+                                </div>
+                            </div>
+                            <div class="form-field spaced">
+                                <label for="goal-description">Description <span class="muted">(optional)</span></label>
+                                <textarea id="goal-description" name="description" maxlength="300" placeholder="Why is this goal important to you?"></textarea>
+                                <small class="field-error" id="goal-description-error"></small>
+                            </div>
+                            <div class="button-row">
+                                <button type="submit" class="btn" id="goal-submit">Save goal</button>
+                                <button type="button" class="btn btn-outline" id="goal-cancel">Cancel / Reset</button>
+                            </div>
+                            <p class="form-status" id="goal-message" role="status"></p>
+                        </fieldset>
+                    </form>
+                </section>
+            </main>
+
+            <div id="shared-footer"></div>
+        </div>
+    </div>
+</body>
+</html>
